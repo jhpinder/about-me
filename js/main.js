@@ -1,3 +1,22 @@
+// Light/dark switch. The page's <head> applies the saved choice before it paints;
+// this keeps the button label in step and saves new choices.
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('.toggle');
+  if (!btn) return;
+  var sync = function () {
+    var dark = root.dataset.theme === 'dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.querySelector('.tt').textContent = dark ? 'Light' : 'Dark';
+  };
+  btn.addEventListener('click', function () {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('jp-theme', root.dataset.theme); } catch (e) { /* private mode */ }
+    sync();
+  });
+  sync();
+})();
+
 // Keep the footer year current.
 document.querySelectorAll('[data-year]').forEach(function (el) {
   el.textContent = new Date().getFullYear();
@@ -21,11 +40,6 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-
-    if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
-      show('The contact form is not set up yet.', true);
-      return;
-    }
 
     button.disabled = true;
     button.textContent = 'Sending…';

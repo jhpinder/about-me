@@ -4,9 +4,9 @@ Static personal site for [www.jamespinder.com](https://www.jamespinder.com), hos
 Plain HTML and CSS: no build step and no dependencies.
 
 ```
-index.html              About (home page)
-my-services/index.html  My Services
-contact/index.html      Contact form (posts to Formspree)
+index.html              The whole site: About, Services and Contact sections
+my-services/index.html  Redirects to /#services (old Squarespace URL)
+contact/index.html      Redirects to /#contact (old Squarespace URL)
 404.html                Shown for any missing page
 css/style.css           All styles
 js/main.js              Footer year, contact-form guard
@@ -27,7 +27,7 @@ Then open http://localhost:8000.
 
 GitHub Pages can't process form submissions, so the form sends to [Formspree](https://formspree.io) (free for 50 submissions/month). Messages arrive by email and are also listed in the Formspree dashboard.
 
-- Form endpoint: `https://formspree.io/f/xljnbodr` (set in `contact/index.html`).
+- Form endpoint: `https://formspree.io/f/xljnbodr` (set in `index.html`).
 - `js/main.js` sends the form in the background and shows a thank-you or error message on the page. Without JavaScript the form still posts normally and Formspree shows its own confirmation page.
 - A hidden `_gotcha` field catches simple spam bots.
 - To restrict submissions to this site, add `www.jamespinder.com` under the form's **Settings → Restrict to domain** in Formspree.
@@ -67,6 +67,6 @@ The output should include `jhpinder.github.io`.
 
 ## After the switch
 
-- The old Squarespace URLs `/my-services` and `/contact` keep working.
+- The old Squarespace URLs `/my-services` and `/contact` keep working: they redirect to their sections on the home page.
 - The resume (`/s/JP-dev-resume-2026.pdf`) and `/digital-voice-speakers` pages are intentionally not included; those URLs show the 404 page.
 - Once the new site is live, you can cancel the Squarespace **website** subscription. Keep the **domain** registration: it is billed separately, and cancelling it would lose jamespinder.com.

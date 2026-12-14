@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Apply the saved (or system) colour mode before the page paints. -->
+  <script>(function(){var t=localStorage.getItem('jp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
   <title>James Pinder</title>
   <meta name="description" content="James Pinder: software engineer and keyboardist (organ, piano and violin) in the Atlanta area.">
   <link rel="canonical" href="https://www.jamespinder.com/">
@@ -11,39 +13,103 @@
   <meta property="og:image" content="https://www.jamespinder.com/images/headshot.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <a class="site-title" href="./">James Pinder</a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="my-services/">My Services</a></li>
-        <li><a href="./" aria-current="page">About</a></li>
-        <li><a href="contact/">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<header class="site-header">
+  <div class="row">
+    <a class="brand" href="#top">James Pinder</a>
+    <div class="head-r">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="toggle" type="button" aria-label="Switch to dark mode"><span class="dot" aria-hidden="true"></span><span class="tt">Dark</span></button>
+    </div>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="section">
-      <div class="prose">
-        <h1>Who I am</h1>
-        <p>Bridging the gap between technology and music, I am a software engineer by day and keyboardist on the weekends. My main focus is organ and I also play violin and piano.</p>
-        <p>Music has been part of my life since I was a young child. My father taught me violin to start my journey and I eventually took lessons though the end of high school from Kenn Wagner (Atlanta Symphony Orchestra). For my piano education, I took lessons from Rachel Oliver, which helped greatly when I decided to learn organ.</p>
-        <p>I hold a BS in Music Technology with Computer Science from Georgia Tech. Over the years I have worked at several software companies in the Atlanta area, including a pipe organ technology company (IOTI). This unique set of skills has allowed me to excel in both music and software since I graduated.</p>
+<main id="main">
+  <div class="hero" id="top">
+    <div class="row">
+      <p class="side label">Organ · Piano · Violin</p>
+      <h1>James Pinder</h1>
+    </div>
+  </div>
+
+  <section id="about" aria-labelledby="about-h">
+    <div class="row">
+      <div class="side"><h2 class="label" id="about-h"><span class="n">01</span>About</h2></div>
+      <div class="about-work">
+        <figure class="photo">
+          <img src="images/headshot.webp" width="1333" height="2000" alt="Photo of James Pinder">
+        </figure>
+        <div class="bio">
+          <p class="lede">Bridging the gap between technology and music, I am a software engineer by day and keyboardist on the weekends. My main focus is organ and I also play violin and piano.</p>
+          <p>Music has been part of my life since I was a young child. My father taught me violin to start my journey and I eventually took lessons though the end of high school from Kenn Wagner (Atlanta Symphony Orchestra). For my piano education, I took lessons from Rachel Oliver, which helped greatly when I decided to learn organ.</p>
+          <p>I hold a BS in Music Technology with Computer Science from Georgia Tech. Over the years I have worked at several software companies in the Atlanta area, including a pipe organ technology company (IOTI). This unique set of skills has allowed me to excel in both music and software since I graduated.</p>
+        </div>
       </div>
-      <img class="photo photo--about" src="images/headshot.webp" width="1333" height="2000"
-           alt="Portrait of James Pinder smiling in front of a flowering gardenia bush">
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="site-footer">
-    &copy; <span data-year>2026</span> James Pinder
-  </footer>
-  <script src="js/main.js"></script>
+  <section id="services" aria-labelledby="services-h">
+    <div class="row">
+      <div class="side"><h2 class="label" id="services-h"><span class="n">02</span>Services</h2></div>
+      <div>
+        <ul class="services">
+          <li><span class="n">01</span><h3>Weddings</h3><p>Your special day can be elevated to the next level with organ, piano, violin, or a combination. I also collaborate with other musicians regularly for weddings.</p></li>
+          <li><span class="n">02</span><h3>Substitute Church Musician</h3><p>When I play keyboard for church services, my on-the-spot decision making as well as sight reading skills ensure your service has beautiful music no matter what happens.</p></li>
+          <li><span class="n">03</span><h3>Live Streaming</h3><p>I offer live stream setup consultation services as well as event live streaming. My previous employment at OGUMC shows consistently high quality live streams.</p></li>
+          <li><span class="n">04</span><h3>Custom Audio Hardware</h3><p>I offer custom solutions for individuals who need hard-to-find products. Examples include: Wireless Organ Keyboard, X32 Mute Control Box, MIDI Processors.</p></li>
+        </ul>
+        <a class="book" href="#contact">Book <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div class="row">
+      <div class="side">
+        <h2 class="label" id="contact-h"><span class="n">03</span>Contact</h2>
+        <figure class="small-work">
+          <img src="images/contact.webp" width="1500" height="2001" alt="Photo of James Pinder" loading="lazy">
+        </figure>
+      </div>
+      <div>
+        <p class="intro">Interested in learning more about the musical services I offer? Fill out the following form and I will reach out to you shortly!</p>
+        <form class="contact-form" action="https://formspree.io/f/xljnbodr" method="POST">
+          <div class="f"><label for="first_name">First Name <em>(required)</em></label><input id="first_name" name="first_name" type="text" autocomplete="given-name" required></div>
+          <div class="f"><label for="last_name">Last Name <em>(required)</em></label><input id="last_name" name="last_name" type="text" autocomplete="family-name" required></div>
+          <div class="f"><label for="email">Email <em>(required)</em></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="f wide"><label for="message">Message <em>(required)</em></label><textarea id="message" name="message" required></textarea></div>
+          <!-- Honeypot: real visitors never see or fill this; Formspree drops submissions that do. -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <input type="hidden" name="_subject" value="New message from jamespinder.com">
+          <div class="form-end">
+            <button class="send" type="submit">Send</button>
+          </div>
+        </form>
+        <p class="form-status" id="form-status" role="status" tabindex="-1" hidden></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="row">
+    <div class="side"></div>
+    <p class="label">&copy; <span data-year>2026</span> James Pinder</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

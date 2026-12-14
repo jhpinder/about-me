@@ -3,33 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>(function(){var t=localStorage.getItem('jp-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();</script>
   <title>Page not found — James Pinder</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap">
   <!-- Absolute paths: GitHub Pages serves this file for a missing URL at any depth -->
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-title" href="/">James Pinder</a>
-    <nav class="site-nav" aria-label="Main">
-      <ul>
-        <li><a href="/my-services/">My Services</a></li>
-        <li><a href="/">About</a></li>
-        <li><a href="/contact/">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+<header class="site-header">
+  <div class="row">
+    <a class="brand" href="/">James Pinder</a>
+    <div class="head-r">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="toggle" type="button" aria-label="Switch to dark mode"><span class="dot" aria-hidden="true"></span><span class="tt">Dark</span></button>
+    </div>
+  </div>
+</header>
 
-  <main id="main">
-    <section class="section">
-      <div class="prose">
+<main id="main">
+  <div class="hero notfound">
+    <div class="row">
+      <p class="side label">404</p>
+      <div>
         <h1>Page not found</h1>
         <p>That page doesn't exist anymore. Try the <a href="/">home page</a> instead.</p>
       </div>
-    </section>
-  </main>
+    </div>
+  </div>
+</main>
+
+<script src="/js/main.js"></script>
 </body>
 </html>

@@ -15,6 +15,9 @@
 
 html { -webkit-text-size-adjust: 100%; }
 
+/* Make the hidden attribute win over display rules like .contact-form's grid */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -185,6 +188,16 @@ h1 {
 .contact-form textarea:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
 .contact-form .button { justify-self: start; }
 .hp { position: absolute; left: -9999px; }
+.contact-form .button:disabled { opacity: .6; cursor: wait; }
+.form-status {
+  max-width: 34rem;
+  margin: 1.4rem 0 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+.form-status:focus { outline: none; }
+.form-status--error { border-color: #a33; color: #a33; }
 
 /* Footer */
 .site-footer {

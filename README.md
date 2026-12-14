@@ -25,13 +25,12 @@ Then open http://localhost:8000.
 
 ## Contact form
 
-GitHub Pages can't process form submissions, so the form posts to [Formspree](https://formspree.io) (free for 50 submissions/month):
+GitHub Pages can't process form submissions, so the form sends to [Formspree](https://formspree.io) (free for 50 submissions/month). Messages arrive by email and are also listed in the Formspree dashboard.
 
-1. Sign up at formspree.io and create a form. Set the email address messages should go to.
-2. Copy the form's ID (the part after `/f/` in its endpoint, for example `xyzabcd`).
-3. In `contact/index.html`, replace `YOUR_FORM_ID` with it, then commit and push.
-
-Until you do, the Send button shows a "not set up yet" message instead of losing the visitor's message.
+- Form endpoint: `https://formspree.io/f/xljnbodr` (set in `contact/index.html`).
+- `js/main.js` sends the form in the background and shows a thank-you or error message on the page. Without JavaScript the form still posts normally and Formspree shows its own confirmation page.
+- A hidden `_gotcha` field catches simple spam bots.
+- To restrict submissions to this site, add `www.jamespinder.com` under the form's **Settings → Restrict to domain** in Formspree.
 
 ## Hosting on GitHub Pages
 
